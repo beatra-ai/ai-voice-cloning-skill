@@ -14,7 +14,7 @@ Create a reusable personal or brand voice from a clean audio sample, give it a m
 | **What it does** | Create a reusable personal or brand voice from a clean audio sample, give it a memorable name, and hear it in a short test reading. |
 | **Models** | MiniMax Voice Clone, ElevenLabs Voice Clone, MiniMax Speech 2.8 HD, MiniMax Speech 2.8 Turbo, Doubao Seed TTS 3.0, Doubao Seed TTS 2.0, ElevenLabs v4 Turbo, ElevenLabs v4 |
 | **Requirements** | Python 3.10+ and an agent that loads `SKILL.md` |
-| **Cost** | Free to install. Each render uses credits on your Beatra account, and paid steps run only when you ask for that exact render or approve its card. |
+| **Cost** | Free to install. New Beatra accounts include 600 starter credits (no card required, non-expiring). One-time purchases with no auto-renewal: Starter $9.90 (17,000 credits, 30 days) or non-expiring top-up packs from $5 (7,500 credits). Paid steps run only when you ask for that render or approve its price card. |
 | **Works with** | Claude Code, Cursor, Codex, Windsurf, Cline, OpenClaw |
 
 <p align="center"><img src="assets/cover.webp" width="800" alt="Abstract cover showing a single voice waveform passing through a ring and returning as a reusable layered voice. AI-generated with Beatra."></p>
@@ -23,13 +23,19 @@ Create a reusable personal or brand voice from a clean audio sample, give it a m
 
 | Skill | Entry point | Version |
 | --- | --- | --- |
-| [`voice-cloning-studio`](skills/voice-cloning-studio) | [SKILL.md](skills/voice-cloning-studio/SKILL.md) | 0.3.5 |
+| [`voice-cloning-studio`](skills/voice-cloning-studio) | [SKILL.md](skills/voice-cloning-studio/SKILL.md) | 0.3.6 |
 
 This repository is published automatically from [beatra-ai/beatra-skills](https://github.com/beatra-ai/beatra-skills/tree/main/skills/voice-cloning-studio). Report issues there.
 
 Also known as `ai-voice-cloning` (installed under the Beatra slug `voice-cloning-studio`).
 
 ## Install
+
+Connect Beatra's remote MCP server directly (browser sign-in with standard MCP OAuth, or [device authorization](https://docs.beatra.ai/en/docs/agent-connect?utm_source=github&utm_medium=flagship&utm_campaign=ai-voice-cloning-skill) on SSH/containers):
+
+```bash
+claude mcp add --transport http beatra https://mcp.beatra.ai/mcp/voice
+```
 
 With the [`skills`](https://skills.sh) CLI:
 
@@ -99,7 +105,7 @@ Tested in clean-room CI: Antigravity CLI (2026-11-09).
 Ask your agent:
 
 ```text
-Clone the voice in ./harbor-sample.mp3 into a reusable voice named Harbor Narrator, then read this test line in it: "The lighthouse keeps its own hours, and so does the tide."
+Clone my own voice from ./sample.wav as 'My Studio Voice'. Let me hear it before I pay anything: use preview_first, then show me the activation price.
 ```
 
 Prompt:
@@ -135,6 +141,13 @@ As of 2026-12-09. Live list: https://docs.beatra.ai/en/docs/models
 - **Files you can verify** — every file under `skills/` matches the release archive on cdn.beatra.ai byte for byte, checked by SHA-256 before each push; the only addition is `install-source.json`, which says the copy came from GitHub.
 - **Updates you control** — no self-updater; update with the tool you installed it with.
 - **Runs in your agent** — Claude Code, Cursor, Codex, Windsurf, Cline, OpenClaw.
+
+## Preview retention, activation cost, and /v1 API reuse
+
+- **Zero-credit preview (`preview_first`)**: A preview clone (`pending_activation`) costs **0 credits** to create and is kept for **3 days** (deleted automatically if not activated).
+- **Activation & retention**: Activating a previewed voice costs **`7,270` credits** once; an activated voice stays on your account **until you delete it**.
+- **Lowest-cost ways to activate**: A **`$5` non-expiring top-up pack (`7,500` credits)** already covers 1 full voice activation, or **`$9.90 Starter` (`17,000` credits, 30 days)** activates your voice and leaves **`9,730` credits** for dozens of narrated clips.
+- **Automate via `/v1` REST API**: Reuse the same `voice_id` and credit balance in your own scripts and pipelines through the [Beatra `/v1` REST API](https://docs.beatra.ai/en/docs/api-reference?utm_source=github&utm_medium=flagship&utm_campaign=ai-voice-cloning-skill).
 
 ## What you get
 

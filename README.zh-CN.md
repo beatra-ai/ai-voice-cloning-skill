@@ -14,7 +14,7 @@
 | **能做什么** | 用干净语音样本创建可复用的个人或品牌声音，为音色命名，并通过短句试听清晰度、节奏与语气。 |
 | **底层模型** | MiniMax Voice Clone、ElevenLabs Voice Clone、MiniMax Speech 2.8 HD、MiniMax Speech 2.8 Turbo、Doubao Seed TTS 3.0、Doubao Seed TTS 2.0、ElevenLabs v4 Turbo、ElevenLabs v4 |
 | **运行要求** | Python 3.10+，以及能加载 `SKILL.md` 的 Agent |
-| **费用** | 安装免费。每次生成消耗 Beatra 账号积分，只有你明确要求这次生成或批准确认卡后才会付费。 |
+| **费用** | 安装免费。Beatra 新账号赠送 600 初始积分（不过期）。支持单次购买、不自动续费（国际站 Starter $9.90 含 17,000 积分/30 天，加量包 $5 起永不过期；中国站 ¥29 起）。仅在你明确要求该次生成或批准确认卡后才扣费。 |
 | **支持的 Agent** | Claude Code、Cursor、Codex、Windsurf、Cline、OpenClaw |
 
 <p align="center"><img src="assets/cover.webp" width="800" alt="抽象封面：一条人声波形穿过光环，化作可重复使用的多层声线。由 Beatra AI 生成。"></p>
@@ -23,13 +23,19 @@
 
 | Skill | Entry point | Version |
 | --- | --- | --- |
-| [`voice-cloning-studio`](skills/voice-cloning-studio) | [SKILL.md](skills/voice-cloning-studio/SKILL.md) | 0.3.5 |
+| [`voice-cloning-studio`](skills/voice-cloning-studio) | [SKILL.md](skills/voice-cloning-studio/SKILL.md) | 0.3.6 |
 
 本仓库由 [beatra-ai/beatra-skills](https://github.com/beatra-ai/beatra-skills/tree/main/skills/voice-cloning-studio) 自动发布，问题请到那里反馈。
 
 该 Skill 也常被称为 `ai-voice-cloning`（安装名为 `voice-cloning-studio`）。
 
 ## 安装
+
+直接连接 Beatra 远程 MCP 服务（支持标准 MCP OAuth 浏览器登录授权，SSH/容器环境可用[设备码连接](https://docs.beatra.cn/zh/docs/agent-connect?utm_source=github&utm_medium=flagship&utm_campaign=ai-voice-cloning-skill)）：
+
+```bash
+claude mcp add --transport http beatra https://mcp.beatra.ai/mcp/voice
+```
 
 使用 [`skills`](https://skills.sh) CLI：
 
@@ -133,6 +139,13 @@ Test reading script: Hello, and welcome back to the Lantern Lane course. In toda
 - **文件可以核验** — `skills/` 下的每个文件都与 cdn.beatra.ai 上的发布归档逐字节一致，每次推送前用 SHA-256 校验；另外只多一个 `install-source.json`，标明这份来自 GitHub。
 - **更新由你掌控** — 不含自更新程序；用安装时的工具更新。
 - **在你的 Agent 里运行** — Claude Code、Cursor、Codex、Windsurf、Cline、OpenClaw。
+
+## 试听保留期、激活费用与 /v1 API 复用
+
+- **先听再付（`preview_first`）**：零积分生成的试听克隆音色（`pending_activation`）在账号内保留 **3 天**，未激活到期自动清理。
+- **激活与保留**：确认试听满意后，单次激活消耗 **`7,270` 积分**；激活成功后该音色**一直保留在你的账号中，直到你主动删除为止**。
+- **低门槛充值方案**：国际站 **`$5` 加量包（`7,500` 积分，永不过期）已足够激活 1 个专属音色**；或选择 **`$9.90 Starter`（`17,000` 积分，30 天有效），激活后仍剩 `9,730` 积分**可继续合成数十段配音（中国站支持 ¥29 起单次购买）。
+- **自动化流水线复用**：激活后的 `voice_id` 可直接在 [Beatra `/v1` REST API](https://docs.beatra.cn/zh/docs/api-reference?utm_source=github&utm_medium=flagship&utm_campaign=ai-voice-cloning-skill) 中调用，与 Agent 共享同一积分余额。
 
 ## 你能得到什么
 
